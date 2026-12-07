@@ -1,0 +1,45 @@
+{
+  "summary": "An architecture studio whose project pages open like double doors on scroll.",
+  "style": {
+    "description": "Concrete grey ground, ink black, one vermilion accent, a refined serif and a quiet sans, long white space, photographs do everything.",
+    "prompt": "Palette: ground #D9D6CF, paper #ECE9E3, ink #111111, muted #6B6962, vermilion #D9411E. 'Instrument Serif' 400 at -0.01em, clamp(44px,8vw,128px); 'Inter Tight' 400-500 at 12-14px, labels uppercase 0.12em. DO NOT use purple, gradients, emoji, rounded cards, shadows or icons."
+  },
+  "layout_and_structure": {
+    "description": "Six or seven sections, image-led, minimal text.",
+    "prompts": [
+      {
+        "part": "Hero",
+        "prompt": "Black wordmark centred over two tall photo panels that start closed and open outward. 5-word line under it."
+      },
+      {
+        "part": "Projects",
+        "prompt": "Three full-width projects stacked. Each is one huge photo with the title in 72px serif and the year and place in small caps. No descriptions."
+      },
+      {
+        "part": "Studio",
+        "prompt": "One portrait-format photo and one 12-word sentence. A text link."
+      },
+      {
+        "part": "Contact",
+        "prompt": "Email as 64px serif text, a small address block, footer hairline."
+      }
+    ]
+  },
+  "special_ui_components": [
+    {
+      "component": "Crosshair cursor",
+      "description": "A thin circle that says VIEW.",
+      "prompt": "Cursor: fixed element following the pointer with lerp 0.18 in requestAnimationFrame, inline SVG only, enabled only for (hover:hover) and (pointer:fine) and never under prefers-reduced-motion. A 14px ring that grows to 84px over project photos and shows 'VIEW' in small caps; over links it becomes a filled vermilion dot 10px."
+    },
+    {
+      "component": "Doors open",
+      "description": "The signature moment.",
+      "prompt": "Two photo panels each 50vw wide translate to -100% and +100% of their own width across the first 90vh of scroll (P1.progress), revealing the hero image underneath, which settles from scale 1.12 to 1. The wordmark splits at the same time. Reversible."
+    },
+    {
+      "component": "Project reveal",
+      "description": "Rules.",
+      "prompt": "Each project photo uses clip-path inset(12% 8% 12% 8%) to inset(0) as it crosses the viewport (scroll-bound, 20 to 70 percent). Only the business's own real details. DO NOT invent awards, press quotes, ratings, prices claims, phone numbers or addresses."
+    }
+  ]
+}

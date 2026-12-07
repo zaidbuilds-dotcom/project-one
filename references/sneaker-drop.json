@@ -1,0 +1,45 @@
+{
+  "summary": "A limited sneaker drop page that scrolls sideways through colourways while one giant word shrinks into the shoe.",
+  "style": {
+    "description": "Off-white ground, black ink, one acid-lime accent, enormous grotesque type, almost no text, product photography only.",
+    "prompt": "Palette: ground #EFEFEA, ink #0B0B0B, muted #6F6F6A, lime #C6F432. 'Archivo' 800 at -0.04em, clamp(80px,20vw,340px) for the hero word; 'Inter Tight' 500 at 12-14px uppercase 0.1em for labels. Lime only on one underline, the cursor and the buy button. DO NOT use purple, gradients, emoji, feature cards or stat boxes."
+  },
+  "layout_and_structure": {
+    "description": "Six or seven sections, image-led, minimal text.",
+    "prompts": [
+      {
+        "part": "Hero",
+        "prompt": "The shoe name as one giant word, the shoe photo overlapping it and cut out. A 3-word line and a buy button."
+      },
+      {
+        "part": "Colourways",
+        "prompt": "A pinned section 300vh tall that translates a row of 4 colourway photos horizontally, each 70vw wide, with the colour name in 40px type below it."
+      },
+      {
+        "part": "Detail",
+        "prompt": "One full-bleed macro photo of the sole and one 6-word line."
+      },
+      {
+        "part": "Close",
+        "prompt": "Drop date as large type, one button, footer hairline."
+      }
+    ]
+  },
+  "special_ui_components": [
+    {
+      "component": "Sole cursor",
+      "description": "A crosshair with a sole pattern.",
+      "prompt": "Cursor: fixed element following the pointer with lerp 0.18 in requestAnimationFrame, inline SVG only, enabled only for (hover:hover) and (pointer:fine) and never under prefers-reduced-motion. A 36px circle outline with 4 small tick marks. Over the shoe it fills lime and shows 'VIEW'; over the buy button it shows 'BUY' in black on lime."
+    },
+    {
+      "component": "Word shrinks into shoe",
+      "description": "The signature moment.",
+      "prompt": "As P1.progress of the hero goes 0 to 1 the word scales from 1 to 0.35 while its letter-spacing goes from -0.04em to -0.08em and it translates up by 18vh; the shoe photo scales 1 to 1.25 and rotates 0 to -6deg. Scroll-bound."
+    },
+    {
+      "component": "Horizontal travel",
+      "description": "Rules.",
+      "prompt": "Use P1.stage on the 300vh section to translate the row by -(rowWidth - 100vw). Each photo also moves 8vw against the row direction for parallax. Only the business's own real details. DO NOT invent awards, press quotes, ratings, prices claims, phone numbers or addresses."
+    }
+  ]
+}

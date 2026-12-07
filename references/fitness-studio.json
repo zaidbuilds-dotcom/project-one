@@ -1,0 +1,45 @@
+{
+  "summary": "A boutique strength studio where one giant word scales until it becomes the frame for the photography.",
+  "style": {
+    "description": "Black ground, white ink, one signal-orange accent, heavy type that is the main graphic, short commands instead of copy.",
+    "prompt": "Palette: ground #0D0D0D, ink #F5F5F0, muted #8A8A85, orange #FF5A1F. 'Anton' 400 at 0.005em, clamp(90px,24vw,400px) for the hero word; 'Barlow' 500-600 at 14-16px. Orange only on type, the cursor and one rule. DO NOT use purple, gradients, emoji, cards, stat counters or plan boxes."
+  },
+  "layout_and_structure": {
+    "description": "Six or seven sections, image-led, minimal text.",
+    "prompts": [
+      {
+        "part": "Hero",
+        "prompt": "One word, MOVE, at 24vw. Behind the letters a photo of an athlete shows through the type (background-clip text or mask). 6-word line, one button."
+      },
+      {
+        "part": "Classes",
+        "prompt": "Hairline list of 4 classes: name in 64px, duration in small text, a photo that follows the pointer on hover."
+      },
+      {
+        "part": "Coaches",
+        "prompt": "Four portrait photos in a single row, name under each in small caps. No bios."
+      },
+      {
+        "part": "Join",
+        "prompt": "A single large link as the call to action, address line, footer."
+      }
+    ]
+  },
+  "special_ui_components": [
+    {
+      "component": "Kettlebell cursor",
+      "description": "A kettlebell.",
+      "prompt": "Cursor: fixed element following the pointer with lerp 0.18 in requestAnimationFrame, inline SVG only, enabled only for (hover:hover) and (pointer:fine) and never under prefers-reduced-motion. An SVG kettlebell 40px that tilts with horizontal pointer speed (max 14deg). Over class rows it scales 1.5 and turns orange; on press it drops 6px."
+    },
+    {
+      "component": "Word becomes a window",
+      "description": "The signature moment.",
+      "prompt": "The hero word scales from 1 to 5 across 120vh of scroll (P1.progress) with transform-origin on the letter O, until the photo seen through the O fills the viewport; then the next section slides up. Reversible."
+    },
+    {
+      "component": "Motion and evidence",
+      "description": "Rules.",
+      "prompt": "Class rows reveal once with a 24px rise. Photos follow the pointer with lerp 0.12 clamped to the row. Only the business's own real details. DO NOT invent awards, press quotes, ratings, prices claims, phone numbers or addresses."
+    }
+  ]
+}

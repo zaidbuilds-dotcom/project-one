@@ -1,0 +1,45 @@
+{
+  "summary": "A patisserie where a rolling-pin wipe uncovers each pastry photograph.",
+  "style": {
+    "description": "Cream ground, cocoa ink, one strawberry accent, soft serif display with a rounded sans, airy and tactile, minimal words.",
+    "prompt": "Palette: ground #F7EEDD, secondary ground #EFE2CB, ink #3E2519, muted #8A6F5E, strawberry #D9455F. 'Cormorant Garamond' 500-600 italic at -0.01em, clamp(48px,9vw,140px); 'Jost' 400-500 at 14-16px. DO NOT use purple, gradients, emoji, shadows, cards or tiles."
+  },
+  "layout_and_structure": {
+    "description": "Six or seven sections, image-led, minimal text.",
+    "prompts": [
+      {
+        "part": "Hero",
+        "prompt": "Overhead photo of a croissant on parchment, full bleed. A 3-word headline in italic serif. One button."
+      },
+      {
+        "part": "Today",
+        "prompt": "Four pastries as alternating left and right rows: one big photo, name in 44px, one 5-word line, no price boxes."
+      },
+      {
+        "part": "Story",
+        "prompt": "One photo of hands shaping dough and one 10-word line."
+      },
+      {
+        "part": "Order and close",
+        "prompt": "Order button, hours in two lines, cropped wordmark."
+      }
+    ]
+  },
+  "special_ui_components": [
+    {
+      "component": "Croissant cursor",
+      "description": "A croissant.",
+      "prompt": "Cursor: fixed element following the pointer with lerp 0.18 in requestAnimationFrame, inline SVG only, enabled only for (hover:hover) and (pointer:fine) and never under prefers-reduced-motion. An SVG croissant 40px that rotates to face the direction of travel. Over photos it becomes a fork 36px; over buttons it scales 1.3."
+    },
+    {
+      "component": "Rolling-pin wipe",
+      "description": "The signature moment.",
+      "prompt": "Each pastry photo is covered by a cream panel that translates horizontally from 0 to 101% as the photo crosses the viewport (P1.progress 0.15 to 0.6) with a thin strawberry rule on its leading edge, uncovering the photo like a rolling pin. Reversible."
+    },
+    {
+      "component": "Motion and evidence",
+      "description": "Rules.",
+      "prompt": "Text lines rise 20px once. Hero photo scales 1.1 to 1 over the first 60vh. Only the business's own real details. DO NOT invent awards, press quotes, ratings, prices claims, phone numbers or addresses."
+    }
+  ]
+}

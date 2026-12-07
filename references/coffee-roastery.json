@@ -1,0 +1,45 @@
+{
+  "summary": "A small-batch coffee roaster whose hero is filled by a dark pour as you scroll, with a bean cursor that becomes a cup.",
+  "style": {
+    "description": "Warm espresso ground, crema ink, one copper accent, an editorial serif with generous space and very short copy.",
+    "prompt": "Palette: ground #1C1410, secondary ground #271C16, ink #EADFCB, muted #A89984, copper #B8643B. 'Fraunces' 300-600 italic for headings at -0.02em, clamp(48px,9vw,150px); 'Manrope' 400-500 at 13-15px with uppercase labels at 0.14em. DO NOT use purple, gradient backgrounds, emoji, cards or glow."
+  },
+  "layout_and_structure": {
+    "description": "Six or seven sections, image-led, minimal text.",
+    "prompts": [
+      {
+        "part": "Hero",
+        "prompt": "Close photo of coffee pouring into a cup, full bleed. A 4-word serif headline. A dark panel covers the image and retreats downward as you scroll."
+      },
+      {
+        "part": "Origin",
+        "prompt": "Left: one tall photo of a coffee farm. Right: a 6-word statement and a country name in small caps. Nothing else."
+      },
+      {
+        "part": "Beans",
+        "prompt": "Three coffees as a hairline list: name in 48px serif, tasting note in 5 words, bag weight right-aligned. A bag photo fades in on hover."
+      },
+      {
+        "part": "Visit and close",
+        "prompt": "Photo of the bar, hours in two lines, one button, cropped wordmark."
+      }
+    ]
+  },
+  "special_ui_components": [
+    {
+      "component": "Bean cursor",
+      "description": "A bean that turns into a cup.",
+      "prompt": "Cursor: fixed element following the pointer with lerp 0.18 in requestAnimationFrame, inline SVG only, enabled only for (hover:hover) and (pointer:fine) and never under prefers-reduced-motion. An SVG coffee bean 22px that rotates slowly with pointer speed. Over links it morphs to an open cup 48px (path morph or crossfade, 250ms); over photos it shows the word 'LOOK'."
+    },
+    {
+      "component": "The pour",
+      "description": "The signature moment.",
+      "prompt": "A dark clip-path inset(0 0 X% 0) panel over the hero photo where X goes from 0 to 100 across the first 100vh of scroll via P1.progress, so the photo is uncovered like liquid draining. A thin copper line travels with the edge. Fully reversible."
+    },
+    {
+      "component": "Motion and evidence",
+      "description": "Rules.",
+      "prompt": "Photos inside the Beans list scale 1.06 to 1 on reveal, once. Respect prefers-reduced-motion by showing the finished state. Only the business's own real details. DO NOT invent awards, press quotes, ratings, prices claims, phone numbers or addresses."
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "_output_dir": "",
+  "_frontend_review_rounds": 0,
+  "client_agent": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "fallbacks": [
+      {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "api_key_env": "GROQ_API_KEY"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      {
+        "provider": "nvidia",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 45,
+        "total_timeout": 180
+      }
+    ]
+  },
+  "manager_agent": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "fallbacks": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 45,
+        "total_timeout": 180
+      }
+    ]
+  },
+  "frontend_agent": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "fallbacks": [
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 60,
+        "total_timeout": 420,
+        "max_think_seconds": 90
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "MOTHER_GEMINI_KEY"
+      }
+    ]
+  },
+  "frontend_designer": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "fallbacks": [
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 60,
+        "total_timeout": 420,
+        "max_think_seconds": 90
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "MOTHER_GEMINI_KEY"
+      },
+      {
+        "provider": "nvidia",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 60,
+        "total_timeout": 240,
+        "max_think_seconds": 45
+      }
+    ]
+  },
+  "frontend_builder_a": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "fallbacks": [
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 60,
+        "total_timeout": 420,
+        "max_think_seconds": 90
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "MOTHER_GEMINI_KEY"
+      },
+      {
+        "provider": "nvidia",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 60,
+        "total_timeout": 240,
+        "max_think_seconds": 45
+      }
+    ]
+  },
+  "frontend_builder_b": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "api_key_env": "NVIDIA_API_KEY",
+    "timeout": 60,
+    "total_timeout": 420,
+    "max_think_seconds": 90,
+    "fallbacks": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "api_key_env": "GROQ_API_KEY"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "GEMINI_API_KEY"
+      },
+      {
+        "provider": "nvidia",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 60,
+        "total_timeout": 240,
+        "max_think_seconds": 45
+      }
+    ]
+  },
+  "frontend_js": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "fallbacks": [
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 60,
+        "total_timeout": 420,
+        "max_think_seconds": 90
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "MOTHER_GEMINI_KEY"
+      }
+    ]
+  },
+  "frontend_reviewer": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "fallbacks": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "MOTHER_GEMINI_KEY"
+      }
+    ]
+  },
+  "backend_agent": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "fallbacks": [
+      {
+        "provider": "nvidia",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "api_key_env": "NVIDIA_API_KEY",
+        "timeout": 60,
+        "total_timeout": 240
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "GEMINI_API_KEY"
+      }
+    ]
+  },
+  "testing_agent": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "fallbacks": [
+      {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "api_key_env": "GROQ_API_KEY"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "GEMINI_API_KEY"
+      }
+    ]
+  },
+  "_frontend_budget_minutes": 30
+}

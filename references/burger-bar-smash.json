@@ -1,0 +1,45 @@
+{
+  "summary": "A smash-burger bar site that builds a burger as you scroll: bun halves part, then each ingredient drops into place.",
+  "style": {
+    "description": "Charcoal ground, bone ink, ketchup red and mustard as the only two accents, loud condensed display type, almost no body copy.",
+    "prompt": "Palette: ground #141414, ink #F3EBDD, muted #8F877B, ketchup #C8321E, mustard #E3B02F. 'Bebas Neue' for headings at 0.01em, clamp(64px,13vw,220px) in the hero; 'DM Sans' 400-600 at 14-16px for the few small lines. Accents only on type, rules and the cursor. DO NOT use purple, gradients, emoji, card grids or drop shadows."
+  },
+  "layout_and_structure": {
+    "description": "Six or seven sections, image-led, minimal text.",
+    "prompts": [
+      {
+        "part": "Hero",
+        "prompt": "Full-viewport photo of a smash burger on a steel tray, bun-top and bun-bottom as two clipped halves of the same photo. Headline of 3 words in 220px display type behind the halves. One line of 8 words and one button."
+      },
+      {
+        "part": "Build stage",
+        "prompt": "A 400vh section with a sticky 100vh stage. Five ingredient photos (patty, cheese, onion, pickle, sauce) sit off-screen and drop onto a central stack in order. One tiny label per layer, 2 words."
+      },
+      {
+        "part": "Menu",
+        "prompt": "Hairline-ruled list of 5 burgers: name in 56px display type, one 6-word line, price right-aligned. Hovering a row slides a photo behind it. No boxes."
+      },
+      {
+        "part": "Find us and close",
+        "prompt": "Full-bleed night photo, address line and hours in two small lines, one button, giant wordmark cropped by the page edge."
+      }
+    ]
+  },
+  "special_ui_components": [
+    {
+      "component": "Burger cursor",
+      "description": "The cursor is a small burger.",
+      "prompt": "Cursor: fixed element following the pointer with lerp 0.18 in requestAnimationFrame, inline SVG only, enabled only for (hover:hover) and (pointer:fine) and never under prefers-reduced-motion. An SVG burger (two bun halves, patty, lettuce line) 44px wide. Over links the top bun lifts 8px; over photos it grows to 90px with the label 'EAT' inside; on press it squashes to 0.9 scale."
+    },
+    {
+      "component": "Burger build",
+      "description": "The signature moment.",
+      "prompt": "Bind to P1.stage of the 400vh section. Ingredient i travels from translateY(-120vh) to its slot between stage 0.1*i and 0.1*i+0.2, with a 6deg to 0deg rotation and a 4% overshoot settle. The stack ends at scale 1.15. Reverses fully on scroll up."
+    },
+    {
+      "component": "Motion and evidence",
+      "description": "Rules.",
+      "prompt": "Hero halves translate +/-35vw across the first 80vh of scroll, scroll-bound. Entry reveals fire once. Only the business's own real details. DO NOT invent awards, press quotes, ratings, prices claims, phone numbers or addresses."
+    }
+  ]
+}
